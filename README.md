@@ -4,10 +4,9 @@ Source of [h8.io](https://h8.io): the H8IO blog and project index, built with [D
 
 ## Layout
 
-- `blog/` is the home page.
 - `src/data/projects.js` — the projects, by group. Both the navbar's Projects dropdown and the cards on `/projects`
   (`src/pages/projects.js`) are built from it, so a project is added in one place. Public repositories only.
-- `blog/` — posts, one Markdown file each, named `YYYY-MM-DD-slug.md`. Put `<!-- truncate -->` after the opening
+- `blog/` — the home page: posts, one Markdown file each, named `YYYY-MM-DD-slug.md`. Put `<!-- truncate -->` after the opening
   paragraph: the build fails on a post without it.
 - `docusaurus.config.js` — site configuration.
 
