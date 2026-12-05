@@ -1,8 +1,8 @@
 .hero {
   padding: 5rem 0 4rem;
   text-align: center;
-  background: var(--ifm-color-emphasis-100);
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--h8-hero-background);
+  border-bottom: 1px solid var(--h8-hero-border);
 }
 
 .title {

@@ -115,7 +115,7 @@ export default function Home() {
           <p className={styles.tagline}>Open-source Scala libraries, sbt plugins and developer tooling.</p>
           <div className={styles.actions}>
             <Link className="button button--primary button--lg" to="#projects">Projects</Link>
-            <Link className="button button--secondary button--outline button--lg" to="/blog">Blog</Link>
+            <Link className="button button--primary button--outline button--lg" to="/blog">Blog</Link>
           </div>
         </div>
       </header>

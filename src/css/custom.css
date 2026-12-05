@@ -1,20 +1,36 @@
+/* Sepia, after the logo: the primary is a lighter cut of its ink (#3c2302), the hero sits on a pale wash of its
+   parchment (#e0bc86). Contrast against the page and the hero is WCAG AA or better in both modes, and so is the
+   button text that Infima puts on the primary (white in light mode, near-black in dark). */
 :root {
-  --ifm-color-primary: #2f5fb3;
-  --ifm-color-primary-dark: #2a56a1;
-  --ifm-color-primary-darker: #285198;
-  --ifm-color-primary-darkest: #21437d;
-  --ifm-color-primary-light: #3468c5;
-  --ifm-color-primary-lighter: #3c6ecb;
-  --ifm-color-primary-lightest: #5584d3;
+  --ifm-color-primary: #8b5a2b;
+  --ifm-color-primary-dark: #7d5127;
+  --ifm-color-primary-darker: #764c25;
+  --ifm-color-primary-darkest: #613f1e;
+  --ifm-color-primary-light: #976a40;
+  --ifm-color-primary-lighter: #9c734b;
+  --ifm-color-primary-lightest: #ae8c6b;
   --ifm-card-border-radius: 0.5rem;
+  --h8-hero-background: #f6ecda;
+  --h8-hero-border: #e6d3b3;
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #7aa2e8;
-  --ifm-color-primary-dark: #5d8de3;
-  --ifm-color-primary-darker: #4f83e1;
-  --ifm-color-primary-darkest: #2864d4;
-  --ifm-color-primary-light: #97b7ed;
-  --ifm-color-primary-lighter: #a5c1ef;
-  --ifm-color-primary-lightest: #cfdef7;
+  --ifm-color-primary: #d9a865;
+  --ifm-color-primary-dark: #c3975b;
+  --ifm-color-primary-darker: #b88f56;
+  --ifm-color-primary-darkest: #987647;
+  --ifm-color-primary-light: #ddb174;
+  --ifm-color-primary-lighter: #dfb57c;
+  --ifm-color-primary-lightest: #e4c293;
+  --h8-hero-background: #2a2118;
+  --h8-hero-border: #3a2e22;
+}
+
+/* Infima sets the dark footer's colour on `.footer--dark` itself, so a value on :root never reaches it. */
+.footer--dark {
+  --ifm-footer-background-color: #2b2016;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #20180f;
 }
