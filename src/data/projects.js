@@ -1,11 +1,9 @@
-import Layout from '@theme/Layout';
-import Link from '@docusaurus/Link';
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import styles from './index.module.css';
-
-// One entry per public, maintained repository of the organisation. `docs` is set only where the project has a site of
-// its own, `store` only where it is published to a marketplace; every entry links to its repository.
+// The projects, in the groups the navbar's Projects dropdown and the /projects page both show. CommonJS, because
+// docusaurus.config.js reads it too.
+//
+// One entry per public, maintained repository of the organisation (a private one would link to a 404). `docs` is set
+// only where the project has a site of its own, `store` only where it is published to a marketplace; every entry links
+// to its repository.
 const groups = [
   {
     title: 'Libraries',
@@ -88,47 +86,10 @@ const groups = [
   },
 ];
 
-function Project({name, repo, docs, store, text}) {
-  return (
-    <article className={styles.card}>
-      <h3 className={styles.cardTitle}>{name}</h3>
-      <p className={styles.cardText}>{text}</p>
-      <div className={styles.cardLinks}>
-        {docs && <Link href={docs}>Documentation</Link>}
-        {store && <Link href={store.href}>{store.label}</Link>}
-        <Link href={`https://github.com/h8io/${repo}`}>GitHub</Link>
-      </div>
-    </article>
-  );
-}
+// Where a project's name points when there is room for one link only: its own site if it has one, else its repository.
+const mainLink = project => project.docs ?? `https://github.com/h8io/${project.repo}`;
 
-export default function Home() {
-  // The build checks anchors only against ids it was told about; headings register theirs, a plain <main> does not.
-  useBrokenLinks().collectAnchor('projects');
-  return (
-    <Layout description="H8IO: open-source Scala libraries, sbt plugins and developer tooling.">
-      <header className={styles.hero}>
-        <div className="container">
-          <h1 className={styles.title}>
-            <img className={styles.logo} src={useBaseUrl('/img/logo-hero.jpg')} alt="H8IO" width="460" height="460" />
-          </h1>
-          <p className={styles.tagline}>Open-source Scala libraries, sbt plugins and developer tooling.</p>
-          <div className={styles.actions}>
-            <Link className="button button--primary button--lg" to="#projects">Projects</Link>
-            <Link className="button button--primary button--outline button--lg" to="/blog">Blog</Link>
-          </div>
-        </div>
-      </header>
-      <main id="projects" className="container">
-        {groups.map(group => (
-          <section key={group.title} className={styles.group}>
-            <h2>{group.title}</h2>
-            <div className={styles.grid}>
-              {group.projects.map(project => <Project key={project.repo} {...project} />)}
-            </div>
-          </section>
-        ))}
-      </main>
-    </Layout>
-  );
-}
+// The id of a group's section on /projects, e.g. `sbt-plugins`.
+const groupId = group => group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+module.exports = { groups, mainLink, groupId };

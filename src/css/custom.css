@@ -34,3 +34,44 @@
 [data-theme='dark'] .footer--dark {
   --ifm-footer-background-color: #20180f;
 }
+
+/* Group headers and the separator in the navbar's Projects dropdown (see docusaurus.config.js). */
+.dropdown__header {
+  display: block;
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.dropdown__menu li:not(:first-child) > .dropdown__header {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  padding-top: 0.6rem;
+}
+
+.dropdown__separator {
+  margin: 0.25rem 0;
+}
+
+/* The project names under a header are indented one step, which is what reads as the second level. */
+.dropdown__menu .dropdown__link {
+  padding-left: 1.25rem;
+}
+
+/* The same dropdown in the mobile sidebar, where Infima renders it as a nested menu rather than a dropdown. */
+.navbar-sidebar .menu__list .menu__list .dropdown__header {
+  padding-left: var(--ifm-menu-link-padding-horizontal);
+}
+
+.navbar-sidebar .menu__list .menu__list .menu__link {
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) + 0.75rem);
+}
+
+.navbar-sidebar .menu__list .menu__list li:not(:first-child) > .dropdown__header {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  padding-top: 0.6rem;
+}

@@ -1,5 +1,23 @@
-// The landing page is `src/pages/index.js`; posts are Markdown files under `blog/`. There is no docs section: each
-// project keeps its own documentation on its own subdomain (cfg.h8.io, stages.h8.io), and the landing links there.
+// The blog is the home page; posts are Markdown files under `blog/`. Projects are listed twice from one source,
+// `src/data/projects.js`: as the navbar's Projects dropdown, and as cards on /projects. There is no docs section: each
+// project keeps its own documentation on its own subdomain (cfg.h8.io, stages.h8.io), and both lists link there.
+const { groups, mainLink } = require('./src/data/projects');
+
+// Docusaurus dropdowns do not nest, so the hierarchy is drawn: each group opens with a header that is not a link,
+// followed by its projects. `dropdown__header` is styled in src/css/custom.css.
+const projectsDropdown = {
+  type: 'dropdown',
+  label: 'Projects',
+  position: 'left',
+  items: [
+    ...groups.flatMap(group => [
+      { type: 'html', value: `<span class="dropdown__header">${group.title}</span>` },
+      ...group.projects.map(project => ({ label: project.name, href: mainLink(project) })),
+    ]),
+    { type: 'html', value: '<hr class="dropdown__separator">' },
+    { label: 'All projects', to: '/projects' },
+  ],
+};
 module.exports = {
   title: 'H8IO',
   tagline: 'Scala libraries, sbt plugins and tooling',
@@ -25,7 +43,7 @@ module.exports = {
       {
         docs: false,
         blog: {
-          routeBasePath: 'blog',
+          routeBasePath: '/',
           blogTitle: 'H8IO blog',
           blogDescription: 'Notes on the H8IO projects: releases, design decisions, and what comes next.',
           postsPerPage: 10,
@@ -49,8 +67,7 @@ module.exports = {
       title: 'H8IO',
       logo: { alt: 'H8IO', src: 'img/logo.png', width: 32, height: 32 },
       items: [
-        { to: '/#projects', label: 'Projects', position: 'left' },
-        { to: '/blog', label: 'Blog', position: 'left' },
+        projectsDropdown,
         { href: 'https://github.com/h8io', label: 'GitHub', position: 'right' },
       ],
     },
@@ -67,8 +84,8 @@ module.exports = {
         {
           title: 'More',
           items: [
-            { label: 'Blog', to: '/blog' },
-            { label: 'RSS', href: 'pathname:///blog/rss.xml' },
+            { label: 'Projects', to: '/projects' },
+            { label: 'RSS', href: 'pathname:///rss.xml' },
             { label: 'GitHub', href: 'https://github.com/h8io' },
           ],
         },
