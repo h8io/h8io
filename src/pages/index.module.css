@@ -1,0 +1,60 @@
+.hero {
+  padding: 5rem 0 4rem;
+  text-align: center;
+  background: var(--ifm-color-emphasis-100);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.tagline {
+  font-size: 1.25rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 2rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.group {
+  margin: 3rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--ifm-card-background-color);
+}
+
+.cardTitle {
+  font-family: var(--ifm-font-family-monospace);
+  margin-bottom: 0.5rem;
+}
+
+.cardText {
+  flex-grow: 1;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.cardLinks {
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 600;
+}
