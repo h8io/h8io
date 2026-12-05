@@ -55,6 +55,8 @@
 
 .cardLinks {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
   font-weight: 600;
 }

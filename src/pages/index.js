@@ -4,7 +4,7 @@ import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import styles from './index.module.css';
 
 // One entry per public, maintained repository of the organisation. `docs` is set only where the project has a site of
-// its own; everything else links to its repository.
+// its own, `store` only where it is published to a marketplace; every entry links to its repository.
 const groups = [
   {
     title: 'Libraries',
@@ -64,7 +64,14 @@ const groups = [
       {
         name: 'Psi for IntelliJ IDEA',
         repo: 'psi-idea-plugin',
+        store: {label: 'JetBrains Marketplace', href: 'https://plugins.jetbrains.com/plugin/36555-psi-configuration'},
         text: 'Editor support for Psi, the configuration format of cfg.',
+      },
+      {
+        name: 'Psi for VS Code',
+        repo: 'psi-code-plugin',
+        store: {label: 'VS Code Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=H8IO.psi'},
+        text: 'Editor support for Psi in VS Code, including vscode.dev and github.dev: no Java needed.',
       },
       {
         name: 'gha',
@@ -80,13 +87,14 @@ const groups = [
   },
 ];
 
-function Project({name, repo, docs, text}) {
+function Project({name, repo, docs, store, text}) {
   return (
     <article className={styles.card}>
       <h3 className={styles.cardTitle}>{name}</h3>
       <p className={styles.cardText}>{text}</p>
       <div className={styles.cardLinks}>
         {docs && <Link href={docs}>Documentation</Link>}
+        {store && <Link href={store.href}>{store.label}</Link>}
         <Link href={`https://github.com/h8io/${repo}`}>GitHub</Link>
       </div>
     </article>
