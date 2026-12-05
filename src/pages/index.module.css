@@ -6,9 +6,15 @@
 }
 
 .title {
-  font-size: clamp(3rem, 8vw, 5rem);
-  letter-spacing: 0.04em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 0;
+}
+
+.logo {
+  width: clamp(10rem, 30vw, 14rem);
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1.5rem rgb(0 0 0 / 0.15);
 }
 
 .tagline {

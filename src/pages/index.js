@@ -1,6 +1,7 @@
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './index.module.css';
 
 // One entry per public, maintained repository of the organisation. `docs` is set only where the project has a site of
@@ -108,7 +109,9 @@ export default function Home() {
     <Layout description="H8IO: open-source Scala libraries, sbt plugins and developer tooling.">
       <header className={styles.hero}>
         <div className="container">
-          <h1 className={styles.title}>H8IO</h1>
+          <h1 className={styles.title}>
+            <img className={styles.logo} src={useBaseUrl('/img/logo-hero.jpg')} alt="H8IO" width="460" height="460" />
+          </h1>
           <p className={styles.tagline}>Open-source Scala libraries, sbt plugins and developer tooling.</p>
           <div className={styles.actions}>
             <Link className="button button--primary button--lg" to="#projects">Projects</Link>

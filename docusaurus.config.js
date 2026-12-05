@@ -5,10 +5,14 @@ module.exports = {
   tagline: 'Scala libraries, sbt plugins and tooling',
   url: 'https://h8.io',
   baseUrl: '/',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/favicon.ico',
   trailingSlash: false,
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
+  headTags: [
+    { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png' } },
+    { tagName: 'link', attributes: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/img/icon-192.png' } },
+  ],
   i18n: { defaultLocale: 'en', locales: ['en'] },
   markdown: {
     // CommonMark for `.md`, MDX only for `.mdx`: braces and angle brackets in prose about Scala are not JSX.
@@ -38,8 +42,12 @@ module.exports = {
   ],
   themeConfig: {
     colorMode: { respectPrefersColorScheme: true },
+    // The organisation's GitHub avatar, at the largest size GitHub serves (460px); the icons are scaled from it.
+    image: 'img/social-card.jpg',
+    metadata: [{ name: 'theme-color', content: '#cb9d59' }],
     navbar: {
       title: 'H8IO',
+      logo: { alt: 'H8IO', src: 'img/logo.png', width: 32, height: 32 },
       items: [
         { to: '/#projects', label: 'Projects', position: 'left' },
         { to: '/blog', label: 'Blog', position: 'left' },
