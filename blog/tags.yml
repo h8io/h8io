@@ -1,3 +1,6 @@
 meta:
   label: Meta
   description: Posts about H8IO itself.
+stages:
+  label: stages
+  description: Posts about stages, a Scala library for pipelines of evolving steps.
