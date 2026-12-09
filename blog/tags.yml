@@ -4,3 +4,6 @@ meta:
 stages:
   label: stages
   description: Posts about stages, a Scala library for pipelines of evolving steps.
+cfg:
+  label: cfg
+  description: Posts about cfg, a Scala library that loads configuration into one tree.
