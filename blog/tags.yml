@@ -7,3 +7,6 @@ stages:
 cfg:
   label: cfg
   description: Posts about cfg, a Scala library that loads configuration into one tree.
+psi:
+  label: Psi
+  description: Posts about Psi (Ψ), a configuration language built on cfg.
